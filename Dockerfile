@@ -9,7 +9,8 @@ RUN apt-get update && \
     rm -rf /var/lib/apt/lists/*
 
 WORKDIR /source
-RUN git clone --depth 1 \
+RUN git clone --depth 1 --single-branch \
+	--branch 0.7.x \
 	https://github.com/TauricResearch/TradingAgents.git .
 RUN pip install --no-cache-dir .
 
